@@ -145,7 +145,7 @@ export function Header({
           <span className='brand-mark'>
             <img src='/logo.webp' alt='' width={44} height={44} />
           </span>
-          <span className='brand-name'>Open Design</span>
+          <span className='brand-name'>Workflow Intelligence</span>
         </a>
         {/*
           Mobile / tablet hamburger. Hidden by CSS at ≥1100px (the desktop
@@ -187,8 +187,7 @@ export function Header({
                 aria-haspopup='true'
                 aria-expanded='false'
               >
-                Product
-                <span className='dropdown-caret' aria-hidden='true'>▾</span>
+                Offer
               </a>
               <ul className='nav-dropdown' role='menu'>
                 <li role='none'>
@@ -201,9 +200,9 @@ export function Header({
                         : undefined
                     }
                   >
-                    <span className='dropdown-name'>Open Design</span>
+                    <span className='dropdown-name'>WI home</span>
                     <span className='dropdown-blurb'>
-                      The agentic design surface — skills, systems, templates.
+                      Personalized agents for agencies and service teams.
                     </span>
                   </a>
                 </li>
@@ -213,9 +212,9 @@ export function Header({
                     href='/html-anything/'
                     className={linkClass('html-anything')}
                   >
-                    <span className='dropdown-name'>HTML Anything</span>
+                    <span className='dropdown-name'>Agent mapping</span>
                     <span className='dropdown-blurb'>
-                      Markdown / data → ship-ready HTML, by your local agent.
+                      Map people, channels, and controls before rollout.
                     </span>
                   </a>
                 </li>
@@ -247,7 +246,7 @@ export function Header({
                 aria-haspopup='true'
                 aria-expanded='false'
               >
-                Library
+                Workflow
                 <span className='dropdown-caret' aria-hidden='true'>▾</span>
               </a>
               <ul className='nav-dropdown' role='menu'>
@@ -324,12 +323,12 @@ export function Header({
             */}
             <li>
               <a href={href('/tutorials/')} className={linkClass('tutorials')}>
-                Tutorials
+                Proof
               </a>
             </li>
             <li>
               <a href={href('/blog/')} className={linkClass('blog')}>
-                {copy.navBlog}
+                Contact
               </a>
             </li>
             {/*
@@ -388,7 +387,7 @@ export function Header({
           <a
             className='nav-cta ghost'
             href={REPO_RELEASES}
-            aria-label='Download Open Design desktop'
+                aria-label='Download WI brief'
             title='Download the desktop app'
             {...ext}
           >
@@ -397,7 +396,7 @@ export function Header({
           <a
             className='nav-cta'
             href={REPO}
-            aria-label='Star Open Design on GitHub'
+                aria-label='Book a WI mapping session'
             title='Click to star us on GitHub'
             {...ext}
           >

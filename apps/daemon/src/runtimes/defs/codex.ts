@@ -99,7 +99,9 @@ export const codexAgentDef = {
       // and Linux (Landlock+seccomp) keep workspace-write because their
       // sandbox enforcement permits shell while restricting writes.
       const isWindows = process.platform === 'win32';
-      const args = isWindows
+      const forcedSandbox = process.env.OD_CODEX_SANDBOX?.trim();
+      const useDangerSandbox = forcedSandbox === 'danger-full-access';
+      const args = isWindows || useDangerSandbox
         ? ['exec', '--json', '--skip-git-repo-check', '--sandbox', 'danger-full-access']
         : [
             'exec',

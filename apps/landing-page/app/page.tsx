@@ -1,12 +1,10 @@
 /*
- * Open Design — Atelier Zero landing page.
+ * Workflow Intelligence — Client Zero landing page.
  *
- * Mirrors `design-templates/open-design-landing/example.html` 1:1. When the canonical
- * example.html changes, mirror the diff here and into `app/globals.css`.
- *
- * Static React component rendered by Astro. The Header and Wire components
- * own the small client-side behaviors; promote other sections to Astro
- * islands only when behavior is needed.
+ * WI's homepage is a custom editorial landing page built from the shared
+ * scaffold. Keep the visual system lean and the messaging aligned to the
+ * WI offer: personalized agents for each role, connected to the tools and
+ * channels the team already uses.
  */
 
 import type { ReactNode } from 'react';
@@ -57,21 +55,20 @@ const arrowPlus = (
 
 const NBSP = '\u00A0';
 
-// Canonical project URLs. Keep in sync with design-templates/open-design-landing/example.html.
+// WI navigation and preview anchors.
 //
-// `data-github-version` invariant: every wrapper must contain ONLY the version
-// string (e.g. `v0.3.0`), never any surrounding label or punctuation. The
-// inline enhancement script in `app/pages/index.astro` assigns `textContent`
-// on each slot, so any extra text inside the wrapper would be clobbered.
-const REPO = 'https://github.com/nexu-io/open-design';
-const REPO_RELEASES = `${REPO}/releases`;
-const REPO_ISSUES = `${REPO}/issues`;
-const REPO_CONTRIBUTORS = `${REPO}/graphs/contributors`;
-const REPO_DAEMON = `${REPO}/tree/main/apps/daemon`;
-const REPO_SKILLS = `${REPO}/tree/main/skills`;
-const REPO_DESIGN_SYSTEMS = `${REPO}/tree/main/design-systems`;
-const REPO_DOCS = (file: string) => `${REPO}/blob/main/${file}`;
-const DISCORD = 'https://discord.gg/9ptkbbqRu';
+// `data-github-version` is retained as the live version slot used by the
+// header/footer chrome. Keep the wrapper text clean so the enhancement
+// script can continue to swap in the current preview label safely.
+const REPO = '#contact';
+const REPO_RELEASES = '#workflow';
+const REPO_ISSUES = '#offer';
+const REPO_CONTRIBUTORS = '#proof';
+const REPO_DAEMON = '#workflow';
+const REPO_SKILLS = '#offer';
+const REPO_DESIGN_SYSTEMS = '#offer';
+const REPO_DOCS = (file: string) => `#${file}`;
+const DISCORD = '#contact';
 
 // Lineage / inspiration projects — make every brand mention clickable.
 const LINEAGE = {
@@ -88,12 +85,9 @@ const ext = {
   rel: 'noreferrer noopener',
 } as const;
 
-// Global wire — cities the studio is composed from. The cities feed
-// the top counter-scrolling marquee in the editorial ticker between
-// the hero and the About section; the bottom contributor marquee is
-// owned by `<Wire />`, which fetches the actual repo contributors
-// from GitHub at runtime. Keep coordinates rough to fit the
-// editorial register.
+// WI field wire — the cities and operating surfaces in the editorial ticker.
+// The top row stays geographic; the bottom row now represents the working
+// surfaces the WI system actually touches instead of repo contributors.
 const WIRE_CITIES = [
   { name: 'Berlin', coord: '52.52°N' },
   { name: 'Tokyo', coord: '35.68°N' },
@@ -264,12 +258,12 @@ export default function Page({
       {/* side rails (rotated brand text) */}
       <div className='side-rail right' data-od-id='rail-right'>
         <span className='rail-text'>
-          Open Design — Vol. 01 · Issue Nº 26 · Apache-2.0
+          WI — Client Zero · Personalized agents for teams
         </span>
       </div>
       <div className='side-rail left' data-od-id='rail-left'>
         <span className='rail-text'>
-          Skills · Systems · Agents · BYOK · Local-first
+          Agents · Channels · Governance · Audit · Local-first
         </span>
       </div>
 
@@ -278,14 +272,14 @@ export default function Page({
         <div className='topbar' data-od-id='topbar'>
           <div className='container topbar-inner'>
             <span>
-              <b>OD / 2026</b>
-              {NBSP}·{NBSP}Vol. 01 / Issue Nº 26
+              <b>WI / 2026</b>
+              {NBSP}·{NBSP}Client Zero / Agent mapping
             </span>
             <span className='mid'>
               <span>
-                Filed under <b className='coral'>Design · Intelligence</b>
+                Filed under <b className='coral'>Agents · Operations</b>
               </span>
-              <span>Apache-2.0 · Made on Earth</span>
+              <span>Client Zero · Made for teams</span>
             </span>
             <span className='right'>
               <a className='topbar-link' href={REPO_RELEASES} {...ext}>
@@ -313,7 +307,7 @@ export default function Page({
               <a
                 className='hero-discord-pill'
                 href={DISCORD}
-                aria-label='Join the Open Design Discord'
+                aria-label='Book a WI mapping session'
                 {...ext}
                 data-reveal
               >
@@ -377,12 +371,12 @@ export default function Page({
               <span className='corner tr' />
               <span className='corner bl' />
               <span className='corner br' />
-              <span className='annot annot-tl coord'>FIG. 01 / OD-26</span>
+              <span className='annot annot-tl coord'>FIG. 01 / WI-26</span>
               <span className='annot annot-tr'>Plate Nº 08</span>
               <span className='annot annot-bl coord'>SHA · a1b2c3d</span>
               <span className='annot annot-br'>
                 Composed in{NBSP}
-                <span style={{ color: 'var(--coral)' }}>Open Design</span>
+                <span style={{ color: 'var(--coral)' }}>Workflow Intelligence</span>
               </span>
               <img
                 src={heroImage}
@@ -396,16 +390,16 @@ export default function Page({
               />
               <div className='index'>
                 <span>
-                  <span className='n'>01</span>Detect
+                  <span className='n'>01</span>Map
                 </span>
                 <span className='on'>
-                  <span className='n'>02</span>Discover
+                  <span className='n'>02</span>Build
                 </span>
                 <span>
-                  <span className='n'>03</span>Direct
+                  <span className='n'>03</span>Launch
                 </span>
                 <span>
-                  <span className='n'>04</span>Deliver
+                  <span className='n'>04</span>Operate
                 </span>
               </div>
             </div>
@@ -432,9 +426,9 @@ export default function Page({
             <div className='sec-rule'>
               <span className='roman'>I.</span>
               <span className='meta-grp'>
-                <span>About / Manifesto</span>
+                <span>About / Service Spine</span>
                 <span className='dot-mark'>•</span>
-                <span>Open Design / Volume 01</span>
+                <span>WI / Client Zero</span>
               </span>
               <span>002 / 008</span>
             </div>
@@ -487,14 +481,14 @@ export default function Page({
         {/* ====== CAPABILITIES ====== */}
         <section
           className='capabilities'
-          id='agents'
+          id='offer'
           data-od-id='capabilities'
         >
           <div className='container'>
             <div className='sec-rule'>
               <span className='roman'>II.</span>
               <span className='meta-grp'>
-                <span>Capabilities · Skills · Systems</span>
+                <span>Workflow / Agent Rollout</span>
                 <span className='dot-mark'>•</span>
                 <span>4 surfaces / 1 loop</span>
               </span>
@@ -506,8 +500,8 @@ export default function Page({
                 <span className='corner br' />
                 <LazyImg src={imageAsset('capabilities.png', { width: 1024, quality: 82 })} />
                 <div className='ribbon'>
-                  <b>OPEN DESIGN</b>
-                  {NBSP}·{NBSP}CAPABILITIES MATRIX{NBSP}·{NBSP}OD/26
+                  <b>WI</b>
+                  {NBSP}·{NBSP}AGENT ROLLUP{NBSP}·{NBSP}CLIENT ZERO
                 </div>
               </div>
               <div className='capabilities-copy' data-reveal>
@@ -540,7 +534,7 @@ export default function Page({
                     <a
                       className='arrow-mark'
                       href={REPO_SKILLS}
-                      aria-label='Browse all skills on GitHub'
+                      aria-label='See the workflow surface'
                       {...ext}
                     >
                       {arrowOut}
@@ -569,7 +563,7 @@ export default function Page({
                     <a
                       className='arrow-mark'
                       href={REPO_DESIGN_SYSTEMS}
-                      aria-label='Browse all design systems on GitHub'
+                      aria-label='See the offer surface'
                       {...ext}
                     >
                       {arrowOut}
@@ -594,7 +588,7 @@ export default function Page({
                     <a
                       className='arrow-mark'
                       href={REPO_DAEMON}
-                      aria-label='Read the agent adapter source on GitHub'
+                      aria-label='Read the operating model'
                       {...ext}
                     >
                       {arrowOut}
@@ -619,7 +613,7 @@ export default function Page({
                     <a
                       className='arrow-mark'
                       href={REPO}
-                      aria-label='See BYOK setup on GitHub'
+                      aria-label='See the control layer'
                       {...ext}
                     >
                       {arrowOut}
@@ -637,9 +631,9 @@ export default function Page({
             <div className='sec-rule'>
               <span className='roman'>III.</span>
               <span className='meta-grp'>
-                <span>Labs / Skills Catalog</span>
+                <span>Workflow / Operating model</span>
                 <span className='dot-mark'>•</span>
-                <span>05 of {skills} ongoing</span>
+                <span>WI · live surfaces</span>
               </span>
               <span>004 / 008</span>
             </div>
@@ -780,7 +774,7 @@ export default function Page({
             <div className='sec-rule'>
               <span className='roman'>IV.</span>
               <span className='meta-grp'>
-                <span>Method / Loop</span>
+                <span>Method / Rollout</span>
                 <span className='dot-mark'>•</span>
                 <span>04 stages, iterative</span>
               </span>
@@ -845,10 +839,10 @@ export default function Page({
                 <span>{home.methodFootText}</span>
               </div>
               <div className='right'>
-                <a className='method-repo-link' href={REPO} {...ext}>
-                  <b>github.com/nexu-io/open-design</b>
+                <a className='method-repo-link' href='#workflow' {...ext}>
+                  <b>WI · 2026</b>
                 </a>
-                {NBSP}·{NBSP}Apache-2.0
+                {NBSP}·{NBSP}Client Zero
               </div>
             </div>
           </div>
@@ -860,9 +854,9 @@ export default function Page({
             <div className='work-rule'>
               <span className='roman'>V.</span>
               <span style={{ display: 'inline-flex', gap: 24 }}>
-                <span>Selected Work · 2026 Catalog</span>
+                <span>Example Setups · 2026</span>
                 <span style={{ color: 'var(--coral)' }}>•</span>
-                <span>Edited by Open Design</span>
+                <span>Edited for WI</span>
               </span>
               <span>006 / 008</span>
             </div>
@@ -881,41 +875,41 @@ export default function Page({
               <a
                 className='work-card'
                 data-reveal
-                href={`${REPO_SKILLS}/guizang-ppt`}
+                href='#proof'
                 {...ext}
               >
                 <div className='label-row'>
                   <span className='small-label'>{home.workFeaturedTag}</span>
                   <span className='index'>01 / {skills}</span>
                 </div>
-                <h3>guizang-ppt</h3>
+                <h3>Creative approval loop</h3>
                 <p>{home.work1Body}</p>
                 <div className='img'>
                   <LazyImg src={imageAsset('work-1.png', { width: 768, quality: 82 })} />
                 </div>
                 <div className='meta-row'>
                   <span className='year'>2026 · DECK</span>
-                  <span>DEFAULT</span>
+                  <span>PLACEHOLDER</span>
                 </div>
               </a>
               <a
                 className='work-card alt'
                 data-reveal
-                href='https://github.com/tw93/kami'
+                href='#workflow'
                 {...ext}
               >
                 <div className='label-row'>
                   <span className='small-label'>{home.workCompanionTag}</span>
                   <span className='index'>04 / {systems}</span>
                 </div>
-                <h3>kami</h3>
+                <h3>Ops coordination layer</h3>
                 <p>{home.work2Body}</p>
                 <div className='img'>
                   <LazyImg src={imageAsset('work-2.png', { width: 768, quality: 82 })} />
                 </div>
                 <div className='meta-row'>
                   <span className='year'>2026 · PAPER</span>
-                  <span>SYSTEM</span>
+                  <span>EXAMPLE</span>
                 </div>
               </a>
             </div>
@@ -954,9 +948,9 @@ export default function Page({
             <div className='sec-rule'>
               <span className='roman'>VI.</span>
               <span className='meta-grp'>
-                <span>Collaborators / Lineage</span>
+                <span>Proof / Working examples</span>
                 <span className='dot-mark'>•</span>
-                <span>Standing on shoulders</span>
+                <span>Agency proof, not open-source lineage</span>
               </span>
               <span>007 / 008</span>
             </div>
@@ -984,7 +978,7 @@ export default function Page({
                   <a
                     className='partner'
                     data-reveal
-                    href={LINEAGE['huashu-design']}
+                    href='#workflow'
                     {...ext}
                   >
                     <div className='glyph'>
@@ -997,13 +991,13 @@ export default function Page({
                         <path d='M5 24L20 6L35 24M12 18h16' />
                       </svg>
                     </div>
-                    <span>huashu-design</span>
+                    <span>Mapping brief</span>
                     <small>{home.partnerHuashu}</small>
                   </a>
                   <a
                     className='partner'
                     data-reveal
-                    href={LINEAGE['guizang-ppt']}
+                    href='#proof'
                     {...ext}
                   >
                     <div className='glyph'>
@@ -1016,13 +1010,13 @@ export default function Page({
                         <path d='M8 24L20 6L24 22L36 4' />
                       </svg>
                     </div>
-                    <span>guizang-ppt</span>
+                    <span>Agent build</span>
                     <small>{home.partnerGuizang}</small>
                   </a>
                   <a
                     className='partner'
                     data-reveal
-                    href={LINEAGE['open-codesign']}
+                    href='#workflow'
                     {...ext}
                   >
                     <div className='glyph'>
@@ -1036,13 +1030,13 @@ export default function Page({
                         <path d='M15 6v18M6 15h18' />
                       </svg>
                     </div>
-                    <span>open-codesign</span>
+                    <span>Channel rollout</span>
                     <small>{home.partnerCodesign}</small>
                   </a>
                   <a
                     className='partner'
                     data-reveal
-                    href={LINEAGE['devin-cli']}
+                    href='#proof'
                     {...ext}
                   >
                     <div className='glyph'>
@@ -1055,13 +1049,13 @@ export default function Page({
                         <path d='M5 8l9 7-9 7M20 24h18' />
                       </svg>
                     </div>
-                    <span>Devin CLI</span>
+                    <span>Human override</span>
                     <small>{home.partnerDevin}</small>
                   </a>
                   <a
                     className='partner'
                     data-reveal
-                    href={LINEAGE['hyperframes']}
+                    href='#workflow'
                     {...ext}
                   >
                     <div className='glyph'>
@@ -1075,7 +1069,7 @@ export default function Page({
                         <rect x='14' y='9' width='22' height='18' />
                       </svg>
                     </div>
-                    <span>hyperframes</span>
+                    <span>Monitoring</span>
                     <small>{home.partnerHyperframes}</small>
                   </a>
                 </div>
@@ -1143,7 +1137,7 @@ export default function Page({
                 <LazyImg src={imageAsset('cta.png', { width: 1024, quality: 82 })} />
                 <div className='index'>Nº 08</div>
                 <div className='ribbon'>
-                  OPEN DESIGN{NBSP}·{NBSP}FIN.
+                  WI{NBSP}·{NBSP}FIN.
                 </div>
               </div>
             </div>
@@ -1159,7 +1153,7 @@ export default function Page({
                   <span className='brand-mark'>
                     <img src='/logo.webp' alt='' width={44} height={44} />
                   </span>
-                  <span className='brand-name'>Open Design</span>
+                  <span className='brand-name'>Workflow Intelligence</span>
                 </a>
                 <p style={{ marginTop: 18 }}>
                   {renderFooterPitch(home.footPitch, {
@@ -1172,13 +1166,12 @@ export default function Page({
                 <a
                   className='foot-cta'
                   href={REPO_RELEASES}
-                  aria-label='Download the Open Design desktop app'
+                  aria-label='Download the WI brief'
                   {...ext}
                 >
                   {home.footDownloadDesktop}
                   <span className='meta'>
-                    {home.footDownloadMeta} ·{' '}
-                    <span data-github-version>{github.versionLabel}</span>
+                    WI brief · 2026
                   </span>
                 </a>
               </div>
@@ -1186,18 +1179,18 @@ export default function Page({
                 <h5>{home.footStudio}</h5>
                 <ul>
                   <li>
-                    <a href='#agents'>{home.footCapabilities}</a>
+                    <a href='#offer'>{home.footCapabilities}</a>
                   </li>
                   <li>
-                    <a href='#labs'>{home.footLabs}</a>
+                    <a href='#workflow'>{home.footLabs}</a>
                   </li>
                   <li>
-                    <a href={REPO_DAEMON} {...ext}>
+                    <a href='#workflow' {...ext}>
                       {home.footMethod}
                     </a>
                   </li>
                   <li>
-                    <a href={REPO} {...ext}>
+                    <a href='#proof' {...ext}>
                       {home.footManifesto}
                     </a>
                   </li>
@@ -1207,34 +1200,19 @@ export default function Page({
                 <h5>{home.footLibrary}</h5>
                 <ul>
                   <li>
-                    <a href='/skills/'>
-                      {skills} {copy.navSkills}
-                    </a>
+                    <a href='#offer'>Mapping</a>
                   </li>
                   <li>
-                    <a href='/systems/'>
-                      {systems} {copy.navSystems}
-                    </a>
+                    <a href='#workflow'>Agents</a>
                   </li>
                   <li>
-                    <a href='/templates/'>{copy.navTemplates}</a>
+                    <a href='#proof'>Proof</a>
                   </li>
                   <li>
-                    <a href='/craft/'>{copy.navCraft}</a>
+                    <a href='#contact'>Contact</a>
                   </li>
-                  {/*
-                   * Sister product: HTML Anything is the agent-driven HTML
-                   * editor from the same team. Listed here as a peer to the
-                   * Open Design library facets so the home delivers a real
-                   * inline anchor link to /html-anything/ — nav-only entries
-                   * (the Product dropdown) carry less SEO weight than a body
-                   * anchor in a discoverable section like the footer. The
-                   * brand name stays in English on every locale, so we
-                   * hardcode the label rather than threading a new key
-                   * through 18 home-copy translations.
-                   */}
                   <li>
-                    <a href='/html-anything/'>HTML Anything</a>
+                    <a href='#contact'>WI brief</a>
                   </li>
                 </ul>
               </div>
@@ -1243,27 +1221,27 @@ export default function Page({
                 <ul>
                   <li>
                     <a href={REPO} {...ext}>
-                      GitHub
+                      Home
                     </a>
                   </li>
                   <li>
                     <a href={REPO_ISSUES} {...ext}>
-                      Issues
+                      Workflow
                     </a>
                   </li>
                   <li>
                     <a href={REPO_CONTRIBUTORS} {...ext}>
-                      {home.footContributors}
+                      Proof
                     </a>
                   </li>
                   <li>
                     <a href={REPO_RELEASES} {...ext}>
-                      Releases
+                      Contact
                     </a>
                   </li>
                   <li>
                     <a href={DISCORD} {...ext}>
-                      Discord
+                      Book a session
                     </a>
                   </li>
                 </ul>
@@ -1272,22 +1250,22 @@ export default function Page({
                 <h5>{home.footDocs}</h5>
                 <ul>
                   <li>
-                    <a href={REPO_DOCS('QUICKSTART.md')} {...ext}>
+                    <a href='#offer' {...ext}>
                       {home.footQuickstart}
                     </a>
                   </li>
                   <li>
-                    <a href={REPO_DOCS('docs/architecture.md')} {...ext}>
+                    <a href='#workflow' {...ext}>
                       {home.footArchitecture}
                     </a>
                   </li>
                   <li>
-                    <a href={REPO_DOCS('docs/skills-protocol.md')} {...ext}>
+                    <a href='#proof' {...ext}>
                       {home.footSkillProtocol}
                     </a>
                   </li>
                   <li>
-                    <a href={REPO_DOCS('docs/roadmap.md')} {...ext}>
+                    <a href='#contact' {...ext}>
                       {home.footRoadmap}
                     </a>
                   </li>
@@ -1297,18 +1275,17 @@ export default function Page({
             <div className='foot-bottom'>
               <span>
                 <span className='pulse' />●{' '}
-                <b style={{ color: 'var(--ink)' }}>Open Design</b> · Apache-2.0
-                · 2026 / Volume 01 / Issue Nº 26
+                <b style={{ color: 'var(--ink)' }}>WI</b> · Client Zero · Agent mapping · 2026
               </span>
               <span className='right'>
-                <span>Berlin / Open / Earth</span>
+                <span>Lisbon / WI / Earth</span>
                 <span>52.5200° N · 13.4050° E</span>
                 <span style={{ color: 'var(--coral)' }}>♥ MMXXVI</span>
               </span>
             </div>
             <div className='foot-mega'>
               <div className='word' data-reveal='rise-lg'>
-                Open <em>Design</em>.
+                Workflow Intelligence <em>WI</em>.
               </div>
             </div>
           </div>

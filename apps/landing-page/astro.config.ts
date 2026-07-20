@@ -136,6 +136,9 @@ export default defineConfig({
   srcDir: './app',
   outDir: './out',
   trailingSlash: 'always',
+  server: {
+    allowedHosts: ['.trycloudflare.com'],
+  },
   markdown: {
     // Use our paper-toned theme for fenced code blocks. Astro ships
     // Shiki under the hood and the default theme (`github-dark`)

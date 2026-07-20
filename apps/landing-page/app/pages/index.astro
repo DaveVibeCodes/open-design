@@ -15,8 +15,8 @@ import { alternateLinks, localeDir } from '../_lib/i18n';
 
 const counts = await getCatalogCounts();
 const github = await getGithubRepoMeta();
-const title = 'Open Design — Design with the agent already on your laptop.';
-const description = `The open-source alternative to Claude Design. Your existing coding agent — Claude · Codex · Cursor · Gemini · OpenCode · Qwen — becomes the design engine, driven by ${counts.skills} composable skills and ${counts.systems} brand-grade design systems.`;
+const title = 'Workflow Intelligence — Personalized agents for each team member or role.';
+const description = `Workflow Intelligence designs, deploys, and monitors secure agents for agencies and service teams. Each agent is connected to the software, channels, and model preferences the team already uses — with monitoring, maintenance, adaptation, security, and audit built in.`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const pageHtml = renderToStaticMarkup(
   Page({ counts, github, locale: 'en', pathname: Astro.url.pathname }) as ReturnType<typeof createElement>,
@@ -67,7 +67,7 @@ const pageHtml = renderToStaticMarkup(
     />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Open Design" />
+    <meta property="og:site_name" content="Workflow Intelligence" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

@@ -1,5 +1,6 @@
 ARG NODE_IMAGE=docker.io/library/node:24-alpine
 ARG RUNTIME_IMAGE=docker.io/library/node:24-alpine
+ARG CODEX_CLI_VERSION=0.130.0
 
 FROM ${NODE_IMAGE} AS build
 
@@ -68,7 +69,11 @@ RUN pnpm --filter @open-design/daemon build && \
 
 FROM ${RUNTIME_IMAGE}
 
+ARG CODEX_CLI_VERSION
+
 RUN apk add --no-cache tini poppler-utils && \
+    npm install -g @openai/codex@${CODEX_CLI_VERSION} && \
+    npm cache clean --force && \
     addgroup -S -g 1001 open-design && \
     adduser -S -D -H -u 1001 -G open-design open-design
 
